@@ -95,7 +95,7 @@ VkResult Buffer::AllocateExternal(Device* device, const void* data,
   buffer_info.pNext = &ext_buffer_info;
   result = vkCreateBuffer(device->device_, &buffer_info, nullptr, &buffer_);
   if (result != VK_SUCCESS) {
-    spdlog::error("buffer allocation failed: size={} code={}", size, result);
+    spdlog::error("buffer allocation failed: size={} code={}", size, static_cast<int>(result));
     return result;
   }
   // allocate external memory
@@ -154,7 +154,7 @@ VkResult Buffer::CreateBuffer(Device* device, uint64_t size,
   buffer_info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
   result = vkCreateBuffer(device->device_, &buffer_info, nullptr, &buffer);
   if (result != VK_SUCCESS) {
-    spdlog::error("buffer allocation failed: size={} code={}", size, result);
+    spdlog::error("buffer allocation failed: size={} code={}", size, static_cast<int>(result));
     return result;
   }
 

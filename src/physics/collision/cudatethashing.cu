@@ -10,13 +10,13 @@ static const int red_block_size = 512;
 static const int sweep_block_size = 64;
 namespace CUDA {
 
-static struct VecMin {
+struct VecMin {
   __device__ __host__ Vec3 operator()(const Vec3& a, const Vec3& b) const {
     return Vec3(min(a[0], b[0]), min(a[1], b[1]), min(a[2], b[2]));
   }
 };
 
-static struct VecMax {
+struct VecMax {
   __device__ __host__ Vec3 operator()(const Vec3& a, const Vec3& b) const {
     return Vec3(max(a[0], b[0]), max(a[1], b[1]), max(a[2], b[2]));
   }

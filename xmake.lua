@@ -1,4 +1,5 @@
 set_xmakever("2.5.9")
+set_toolchains("cuda")
 
 add_requires("glfw", "spdlog", "eigen", "tinyobjloader", "yaml-cpp", "thrust")
 add_requires("cuda", {configs={utils={"cusparse", "cusolver", "cublas"}}})
@@ -9,19 +10,22 @@ set_languages("cxx17")
 
 target("ImGui")
     set_kind("static")
+    add_includedirs(os.getenv("CUDA_PATH") .. "/include")
     add_includedirs("ext/imgui")
     add_packages("glfw", "vulkansdk", {public=true})
     add_files("ext/imgui/*.cpp", "ext/imgui/backends/*.cpp")
 
 target("MultiGridSim")
     set_kind("binary")
+    add_includedirs(os.getenv("CUDA_PATH") .. "/include")
     add_includedirs("src/engine", "src/common", "src/physics", "src/renderer", "ext/imgui")
     add_files("src/main.cpp", "src/*/*.cpp", "src/*/*/*.cpp", "src/physics/*/*.cu", "src/common/*.cu")
     add_deps("ImGui")
     add_cuflags("-rdc=true")
     add_cugencodes("native")
     add_packages("cuda", "thrust", "glfw", "spdlog", "eigen", "vulkansdk", "tinyobjloader", "yaml-cpp", {public=true})
-    -- add_syslinks("cublas", "cusolver", "cusparse")
+    add_linkdirs("/usr/local/cuda-12.4/lib64")
+    add_syslinks("cublas", "cusolver", "cusparse")
     if is_os("windows") then
         add_links("Advapi32", "Gdi32", "User32")
     end

@@ -1,5 +1,7 @@
 #include "cudaelasobjmg19.h"
 
+#include <Eigen/Core>
+#include <Eigen/Dense>
 #include <Eigen/SVD>
 #include <algorithm>
 #include <cstdlib>

@@ -1,6 +1,8 @@
 #include "pd.h"
 
 #include <Eigen/SVD>
+#include <Eigen/Core>
+#include <Eigen/Dense>
 
 namespace Rain {
 void PD::GetPiola(const Mat3& F, Mat3& P) {

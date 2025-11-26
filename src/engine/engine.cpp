@@ -101,7 +101,7 @@ void Engine::Init(const std::string& config_file) {
     VkResult result;
     if ((result = glfwCreateWindowSurface(instance_, window_, nullptr,
                                           &surface_)) != VK_SUCCESS) {
-      spdlog::error("{} window surface creation failed", result);
+      spdlog::error("{} window surface creation failed", static_cast<int>(result));
       CleanUp();
       exit(1);
     } else
